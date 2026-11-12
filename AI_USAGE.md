@@ -26,3 +26,9 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: Help with useLocalStorage and syncing category filter to URL params
 - What I kept, changed or rejected, and why: Used its code for localStorage saving and useSearchParams for the category buttons.
 - One thing the AI got wrong and how I fixed it: It imported from react-router-dom which broke, so I changed it to react-router.
+
+## Week 5
+- Tool(s): Copilot
+- What I asked for: Fix indentations and help write personal feature
+- What I kept, changed or rejected, and why: I only have it fix the indentations when copying and pasting the codes in from W05_Lab_Sheet_v2.pdf and write the category filter persistence for my personal feature.
+- One thing the AI got wrong and how I fixed it: Nothing wrong.
