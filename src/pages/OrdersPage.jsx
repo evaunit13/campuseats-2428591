@@ -1,15 +1,46 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { useCart } from '../hooks/useCart.js'
+import { useAuth } from '../hooks/useAuth.js'
+import { subscribeToMyOrders } from '../services/orders.js'
+import OrderActions from '../components/OrderActions.jsx'
+import { Loading, ErrorMessage } from '../components/Status.jsx'
 
 function OrdersPage() {
-  const { orders } = useCart()
+  const { user } = useAuth()
+  const [orders, setOrders] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
 
-  if (!orders || orders.length === 0) {
+  useEffect(() => {
+    if (!user) return
+    const unsubscribe = subscribeToMyOrders(
+      user.uid,
+      (data) => {
+        setOrders(data)
+        setError(null)
+        setLoading(false)
+      },
+      (err) => {
+        setError(err.message)
+        setLoading(false)
+      },
+    )
+    return unsubscribe
+  }, [user])
+
+  if (loading) return <Loading />
+  if (error) return <ErrorMessage message={error} />
+
+  if (orders.length === 0) {
     return (
       <div className="card">
         <h2>Your Orders</h2>
         <p className="muted">No orders placed yet.</p>
-        <Link to="/" className="btn" style={{ display: 'inline-block', width: 'auto', marginTop: '1rem', textDecoration: 'none' }}>
+        <Link
+          to="/"
+          className="btn"
+          style={{ display: 'inline-block', width: 'auto', marginTop: '1rem', textDecoration: 'none' }}
+        >
           Back to vendors
         </Link>
       </div>
@@ -23,25 +54,37 @@ function OrdersPage() {
         {orders.map((order) => (
           <div key={order.id} className="card">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-              <h3>Order #{order.id.slice(-6)}</h3>
-              <span className="muted">
-                {new Date(order.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-              </span>
+              <h3>
+                {order.vendorName} — Order #{order.id.slice(-6)}
+              </h3>
+              <span className="tag">{order.status}</span>
             </div>
             <p>
-              Pickup at <strong>{order.pickupTime}</strong> ({order.mahallah}) for <strong>{order.name}</strong>
+              Pickup at <strong>{order.pickupTime}</strong> ({order.mahallah}) for{' '}
+              <strong>{order.studentName}</strong>
             </p>
             <ul className="cart-list" style={{ margin: '0.75rem 0' }}>
               {order.items.map((line) => (
-                <li key={line.item.id} style={{ display: 'flex', justifyContent: 'space-between', padding: '0.35rem 0', borderBottom: '1px solid #eee' }}>
-                  <span>{line.item.name} × {line.qty}</span>
-                  <span>RM {(line.item.price * line.qty).toFixed(2)}</span>
+                <li
+                  key={line.itemId}
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    padding: '0.35rem 0',
+                    borderBottom: '1px solid #eee',
+                  }}
+                >
+                  <span>
+                    {line.name} × {line.qty}
+                  </span>
+                  <span>RM {(line.price * line.qty).toFixed(2)}</span>
                 </li>
               ))}
             </ul>
             <p className="cart-total" style={{ marginTop: '0.5rem' }}>
               Total: RM {order.total.toFixed(2)}
             </p>
+            {order.status === 'Received' && <OrderActions order={order} />}
           </div>
         ))}
       </div>

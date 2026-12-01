@@ -96,3 +96,7 @@ button.card:hover, a.card:hover { border-color: var(--green-light); }
 .category-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.75rem 0 1rem; }
 .category-btn { padding: 0.35rem 0.85rem; border-radius: 999px; border: 1px solid var(--green); background: #fff; color: var(--green); font-size: 0.85rem; font-weight: 600; cursor: pointer; }
 .category-btn.active { background: var(--green); color: #fff; }
+
+.order-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.6rem; }
+.order-actions input { width: auto; }
+.btn-small { padding: 0.3rem 0.8rem; font-size: 0.85rem; }

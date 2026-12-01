@@ -32,3 +32,7 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: Fix indentations and help write personal feature
 - What I kept, changed or rejected, and why: I only have it fix the indentations when copying and pasting the codes in from W05_Lab_Sheet_v2.pdf and write the category filter persistence for my personal feature.
 - One thing the AI got wrong and how I fixed it: Nothing wrong.
+
+## Week 6
+- **Tool:** AI Assistant
+- **Usage:** Connected Cloud Firestore (`src/firebase.js`), created `src/services/vendors.js` and `src/services/orders.js` with `onSnapshot` listeners and batch writes, added dev-only `SeedPage.jsx`, and implemented live order placement, pickup time updates, and cancellation (`OrderActions.jsx`, `OrdersPage.jsx`).
