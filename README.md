@@ -18,3 +18,6 @@ CampusEats cross-platform web application built with React, Vite, and React Rout
 - `week-3`: Fetched menu data, cart page, and controlled checkout form
 - `week-4`: Custom hooks (`useLocalStorage`, `useVendors`, `useCart`), Context API (`CartProvider`), and React Router
 - `react-done`: Final React milestone submission
+
+## Live Demo
+- **Firebase Hosting URL:** https://campuseats-2428591.web.app
