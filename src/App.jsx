@@ -1,43 +1,48 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router'
 import { AuthProvider } from './context/AuthProvider.jsx'
 import { CartProvider } from './context/CartProvider.jsx'
 import Layout from './components/Layout.jsx'
-import HomePage from './pages/HomePage.jsx'
-import VendorPage from './pages/VendorPage.jsx'
-import LoginPage from './pages/LoginPage.jsx'
-import RegisterPage from './pages/RegisterPage.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
-import CartPage from './pages/CartPage.jsx'
-import OrdersPage from './pages/OrdersPage.jsx'
-import ApplyVendorPage from './pages/ApplyVendorPage.jsx'
-import VendorDashboardPage from './pages/VendorDashboardPage.jsx'
-import AdminPage from './pages/AdminPage.jsx'
-import SeedPage from './pages/SeedPage.jsx'
-import NotFoundPage from './pages/NotFoundPage.jsx'
+import { Loading } from './components/Status.jsx'
+
+const HomePage = lazy(() => import('./pages/HomePage.jsx'))
+const VendorPage = lazy(() => import('./pages/VendorPage.jsx'))
+const LoginPage = lazy(() => import('./pages/LoginPage.jsx'))
+const RegisterPage = lazy(() => import('./pages/RegisterPage.jsx'))
+const CartPage = lazy(() => import('./pages/CartPage.jsx'))
+const OrdersPage = lazy(() => import('./pages/OrdersPage.jsx'))
+const ApplyVendorPage = lazy(() => import('./pages/ApplyVendorPage.jsx'))
+const VendorDashboardPage = lazy(() => import('./pages/VendorDashboardPage.jsx'))
+const AdminPage = lazy(() => import('./pages/AdminPage.jsx'))
+const SeedPage = lazy(() => import('./pages/SeedPage.jsx'))
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'))
 
 function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
         <CartProvider>
-          <Routes>
-            <Route element={<Layout />}>
-              <Route index element={<HomePage />} />
-              <Route path="vendor/:id" element={<VendorPage />} />
-              <Route path="login" element={<LoginPage />} />
-              <Route path="register" element={<RegisterPage />} />
-              {import.meta.env.DEV && <Route path="seed" element={<SeedPage />} />}
-              {/* Everything inside ProtectedRoute needs a signed-in user */}
-              <Route element={<ProtectedRoute />}>
-                <Route path="cart" element={<CartPage />} />
-                <Route path="orders" element={<OrdersPage />} />
-                <Route path="apply-vendor" element={<ApplyVendorPage />} />
-                <Route path="vendor-dashboard" element={<VendorDashboardPage />} />
-                <Route path="admin" element={<AdminPage />} />
+          <Suspense fallback={<Loading />}>
+            <Routes>
+              <Route element={<Layout />}>
+                <Route index element={<HomePage />} />
+                <Route path="vendor/:id" element={<VendorPage />} />
+                <Route path="login" element={<LoginPage />} />
+                <Route path="register" element={<RegisterPage />} />
+                {import.meta.env.DEV && <Route path="seed" element={<SeedPage />} />}
+                {/* Everything inside ProtectedRoute needs a signed-in user */}
+                <Route element={<ProtectedRoute />}>
+                  <Route path="cart" element={<CartPage />} />
+                  <Route path="orders" element={<OrdersPage />} />
+                  <Route path="apply-vendor" element={<ApplyVendorPage />} />
+                  <Route path="vendor-dashboard" element={<VendorDashboardPage />} />
+                  <Route path="admin" element={<AdminPage />} />
+                </Route>
+                <Route path="*" element={<NotFoundPage />} />
               </Route>
-              <Route path="*" element={<NotFoundPage />} />
-            </Route>
-          </Routes>
+            </Routes>
+          </Suspense>
         </CartProvider>
       </AuthProvider>
     </BrowserRouter>

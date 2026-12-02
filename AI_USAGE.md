@@ -40,3 +40,7 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 ## Week 7
 - **Tool:** AI Assistant
 - **Usage:** Added user profiles and role management (`src/services/users.js`, `AuthProvider.jsx`), vendor application and admin approval (`ApplyVendorPage.jsx`, `AdminPage.jsx`), vendor dashboard with menu item CRUD and live order status updates (`VendorDashboardPage.jsx`), and Firestore Security Rules (`firestore.rules`).
+
+## Week 8
+- **Tool:** AI Assistant
+- **Usage:** Configured Vitest and Testing Library (`vite.config.js`, `src/test/setup.js`), added lazy route code splitting (`src/App.jsx`), wrote component tests (`src/components/MenuList.test.jsx`), and configured Firebase Hosting (`firebase.json`).
