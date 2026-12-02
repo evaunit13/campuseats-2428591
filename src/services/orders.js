@@ -69,3 +69,24 @@ export function changePickupTime(orderId, pickupTime) {
 export function cancelOrder(orderId) {
   return deleteDoc(doc(db, 'orders', orderId))
 }
+
+export function subscribeToVendorOrders(vendorId, onData, onError) {
+  const q = query(collection(db, 'orders'), where('vendorId', '==', vendorId))
+  return onSnapshot(
+    q,
+    (snapshot) => {
+      const orders = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }))
+      orders.sort(
+        (a, b) =>
+          (b.createdAt?.toMillis?.() ?? Date.now()) -
+          (a.createdAt?.toMillis?.() ?? Date.now()),
+      )
+      onData(orders)
+    },
+    onError,
+  )
+}
+
+export function updateOrderStatus(orderId, status) {
+  return updateDoc(doc(db, 'orders', orderId), { status })
+}

@@ -9,6 +9,9 @@ import RegisterPage from './pages/RegisterPage.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 import CartPage from './pages/CartPage.jsx'
 import OrdersPage from './pages/OrdersPage.jsx'
+import ApplyVendorPage from './pages/ApplyVendorPage.jsx'
+import VendorDashboardPage from './pages/VendorDashboardPage.jsx'
+import AdminPage from './pages/AdminPage.jsx'
 import SeedPage from './pages/SeedPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 
@@ -28,6 +31,9 @@ function App() {
               <Route element={<ProtectedRoute />}>
                 <Route path="cart" element={<CartPage />} />
                 <Route path="orders" element={<OrdersPage />} />
+                <Route path="apply-vendor" element={<ApplyVendorPage />} />
+                <Route path="vendor-dashboard" element={<VendorDashboardPage />} />
+                <Route path="admin" element={<AdminPage />} />
               </Route>
               <Route path="*" element={<NotFoundPage />} />
             </Route>

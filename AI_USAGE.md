@@ -36,3 +36,7 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 ## Week 6
 - **Tool:** AI Assistant
 - **Usage:** Connected Cloud Firestore (`src/firebase.js`), created `src/services/vendors.js` and `src/services/orders.js` with `onSnapshot` listeners and batch writes, added dev-only `SeedPage.jsx`, and implemented live order placement, pickup time updates, and cancellation (`OrderActions.jsx`, `OrdersPage.jsx`).
+
+## Week 7
+- **Tool:** AI Assistant
+- **Usage:** Added user profiles and role management (`src/services/users.js`, `AuthProvider.jsx`), vendor application and admin approval (`ApplyVendorPage.jsx`, `AdminPage.jsx`), vendor dashboard with menu item CRUD and live order status updates (`VendorDashboardPage.jsx`), and Firestore Security Rules (`firestore.rules`).

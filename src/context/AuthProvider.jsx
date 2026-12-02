@@ -9,19 +9,35 @@ import {
   updateProfile,
 } from 'firebase/auth'
 import { auth } from '../firebase.js'
+import { ensureUserProfile, subscribeToUserProfile } from '../services/users.js'
 import { AuthContext } from './auth-context.js'
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
+  const [profile, setProfile] = useState(null)
   const [loading, setLoading] = useState(true) // true until Firebase answers
 
   // Listen, don't ask: runs once on load and on every sign-in / sign-out.
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
+    let unsubProfile = null
+    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
+      if (unsubProfile) {
+        unsubProfile()
+        unsubProfile = null
+      }
       setUser(firebaseUser)
+      if (firebaseUser) {
+        await ensureUserProfile(firebaseUser)
+        unsubProfile = subscribeToUserProfile(firebaseUser.uid, setProfile)
+      } else {
+        setProfile(null)
+      }
       setLoading(false)
     })
-    return unsubscribe // cleanup: stop listening
+    return () => {
+      if (unsubProfile) unsubProfile()
+      unsubscribe()
+    }
   }, [])
 
   async function register(name, email, password) {
@@ -42,6 +58,6 @@ export function AuthProvider({ children }) {
     return signOut(auth)
   }
 
-  const value = { user, loading, register, login, loginWithGoogle, logout }
+  const value = { user, profile, loading, register, login, loginWithGoogle, logout }
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
